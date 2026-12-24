@@ -24,6 +24,8 @@
     <ProjectReference Include="..\..\src\FaqBot.Core\FaqBot.Core.csproj" />
     <ProjectReference Include="..\..\src\FaqBot.Infrastructure\FaqBot.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\FaqBot.Api\FaqBot.Api.csproj" />
+    <!-- 兩個執行檔都有頂層 Program，保留 API 測試原有的進入點。 -->
+    <ProjectReference Include="..\..\tools\FaqBot.Evaluator\FaqBot.Evaluator.csproj" Aliases="evaluator" />
   </ItemGroup>
 
 </Project>

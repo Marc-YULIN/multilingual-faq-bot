@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <EmbeddedResource Include="report.html" LogicalName="report.html" />
     <ProjectReference Include="..\..\src\FaqBot.Core\FaqBot.Core.csproj" />
     <ProjectReference Include="..\..\src\FaqBot.Infrastructure\FaqBot.Infrastructure.csproj" />
   </ItemGroup>

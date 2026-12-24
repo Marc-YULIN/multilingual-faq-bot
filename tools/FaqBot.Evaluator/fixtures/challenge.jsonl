@@ -1,0 +1,32 @@
+{"question":"包裹寄出了，我想知道它現在到哪一站了。","locale":"zh-TW","expectedFaqId":"orders.track"}
+{"question":"剛剛手滑多下了一單，還沒出貨，能撤掉嗎？","locale":"zh-TW","expectedFaqId":"orders.cancel"}
+{"question":"寄到我家還得另外付多少運費？","locale":"zh-TW","expectedFaqId":"shipping.fees"}
+{"question":"累積的點數放著不用，能留到什麼時候？","locale":"zh-TW","expectedFaqId":"rewards.expiry"}
+{"question":"週日晚上有人能線上回我嗎？客服幾點下班？","locale":"zh-TW","expectedFaqId":"support.hours"}
+{"question":"舊門號停掉了，怎麼把會員綁的號碼換成新的？","locale":"zh-TW","expectedFaqId":"account.change-phone"}
+{"question":"我想應徵你們客服部門的職缺，履歷寄到哪？","locale":"zh-TW","expectedFaqId":null}
+{"question":"我的電腦連不上家裡的 Wi-Fi，路由器要怎麼重設？","locale":"zh-TW","expectedFaqId":null}
+{"question":"My parcel has left the warehouse. Where can I see its latest scan?","locale":"en","expectedFaqId":"orders.track"}
+{"question":"I placed a second order by mistake. Can I call it off before it ships?","locale":"en","expectedFaqId":"orders.cancel"}
+{"question":"How much extra do you charge to send the parcel to my home?","locale":"en","expectedFaqId":"shipping.fees"}
+{"question":"Will I lose my unused loyalty points if I wait until next year?","locale":"en","expectedFaqId":"rewards.expiry"}
+{"question":"Is anyone on live chat on Sunday evenings? What time do you close?","locale":"en","expectedFaqId":"support.hours"}
+{"question":"I got a new mobile number. How do I update the one on my profile?","locale":"en","expectedFaqId":"account.change-phone"}
+{"question":"Where can I send my CV to apply for a customer support job?","locale":"en","expectedFaqId":null}
+{"question":"My laptop cannot connect to Wi-Fi. How do I reset my home router?","locale":"en","expectedFaqId":null}
+{"question":"택배가 출발했다는데 지금 어디쯤 왔는지 보고 싶어요.","locale":"ko","expectedFaqId":"orders.track"}
+{"question":"실수로 두 번 주문했어요. 발송 전에 한 건을 취소할 수 있나요?","locale":"ko","expectedFaqId":"orders.cancel"}
+{"question":"집으로 보내 주시면 배송비를 얼마나 더 내야 하나요?","locale":"ko","expectedFaqId":"shipping.fees"}
+{"question":"모아 둔 포인트를 안 쓰면 언제 없어지나요?","locale":"ko","expectedFaqId":"rewards.expiry"}
+{"question":"일요일 저녁에도 상담이 되나요? 몇 시까지 하세요?","locale":"ko","expectedFaqId":"support.hours"}
+{"question":"휴대폰 번호가 바뀌었는데 회원 정보에 새 번호를 어떻게 등록하죠?","locale":"ko","expectedFaqId":"account.change-phone"}
+{"question":"고객센터 상담원으로 지원하려면 이력서를 어디로 보내야 하나요?","locale":"ko","expectedFaqId":null}
+{"question":"노트북이 와이파이에 연결이 안 돼요. 집에 있는 공유기를 어떻게 초기화하죠?","locale":"ko","expectedFaqId":null}
+{"question":"Gói hàng đã rời kho rồi. Tôi xem nó đang ở đâu bằng cách nào?","locale":"vi","expectedFaqId":"orders.track"}
+{"question":"Tôi lỡ đặt hai đơn. Có cách nào hủy bớt một đơn trước khi gửi đi không?","locale":"vi","expectedFaqId":"orders.cancel"}
+{"question":"Gửi hàng đến nhà thì tôi phải trả thêm bao nhiêu tiền vận chuyển?","locale":"vi","expectedFaqId":"shipping.fees"}
+{"question":"Điểm tích lũy chưa dùng thì bao giờ bị mất?","locale":"vi","expectedFaqId":"rewards.expiry"}
+{"question":"Tối chủ nhật có nhân viên tư vấn không? Mấy giờ thì hết ca?","locale":"vi","expectedFaqId":"support.hours"}
+{"question":"Tôi đổi số di động rồi. Làm sao cập nhật số mới trong hồ sơ thành viên?","locale":"vi","expectedFaqId":"account.change-phone"}
+{"question":"Tôi muốn ứng tuyển vào bộ phận chăm sóc khách hàng, gửi CV tới đâu?","locale":"vi","expectedFaqId":null}
+{"question":"Máy tính của tôi không vào được Wi-Fi. Làm sao để đặt lại bộ định tuyến ở nhà?","locale":"vi","expectedFaqId":null}

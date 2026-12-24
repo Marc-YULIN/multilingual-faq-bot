@@ -6,6 +6,28 @@ English | [繁體中文](README.zh-TW.md)
 
 A .NET support assistant for Traditional Chinese, English, Korean and Vietnamese. It ranks FAQs with BM25, then decides whether to answer, suggest articles or use a fallback.
 
+## 21 of 24 queries retrieved the right FAQ. Why did none get a direct answer?
+
+A top-ranked article can still score too low to show. On a separate set of paraphrases, the assistant suggested articles for four questions and fell back on twenty. With zero direct answers, precision is **N/A**.
+
+| Answer threshold | Development · direct | Correct / direct | Paraphrases · direct | Release decision |
+| --- | ---: | ---: | ---: | --- |
+| 0.62 | 5/80 | 5/5 | 0/24 | Keep the reference |
+| 0.75 | 1/80 | 1/1 | 0/24 | Four correct answers become suggestions |
+| 0.50 | 19/80 | 19/19 | 0/24 | Investigate the 14 gains on unseen questions |
+
+All eight out-of-scope questions in each set fell back at every threshold. Both sets are synthetic. I kept 0.62 because the gains were confined to development questions.
+
+![Offline comparison across four languages and three thresholds](docs/images/release-evaluation.png)
+
+Run from the repository root with .NET 10. The command prints a new folder under `artifacts/faq-evaluation/`. Open `index.html` there to filter by language, inspect a decision or check the fault injections. No API key required.
+
+```sh
+dotnet run --project tools/FaqBot.Evaluator -- --compare
+```
+
+[Trace two shipping questions and review the release rules](docs/release-evaluation.md) · [Regression tests](tests/FaqBot.Tests/ReleasePolicyTests.cs)
+
 ## Three metrics all read 50%. What did each one measure?
 
 **[Read the six-prediction test](tests/FaqBot.Tests/EvaluationTests.cs#L8-L30)** · Four questions have a known answer and two are out of scope. The test deliberately mixes correct and incorrect predictions.
@@ -211,11 +233,11 @@ dotnet run --project tools/FaqBot.Evaluator --no-restore -- \
   --min-accuracy 0.8 --verbose
 ```
 
-The 71 tests cover normalization, detection, tokenization, synonyms, IDF ranking, confidence boundaries, orchestration, manual-time deadlines, cache invalidation/expiry, external HTTP request shape/parsing, management authorization, immediate import visibility, and evaluator metrics. Every HTTP integration case uses its own temporary SQLite database. External generation uses stub handlers, never real network requests.
+The tests cover release decisions, normalization, detection, tokenization, synonyms, IDF ranking, confidence boundaries, orchestration, manual-time deadlines, cache invalidation/expiry, external HTTP request shape/parsing, management authorization, immediate import visibility, and evaluator metrics. Every HTTP integration case uses its own temporary SQLite database. External generation uses stub handlers, never real network requests.
 
 **Results on 88 synthetic development questions.** Each language has 20 in-scope and two out-of-scope questions. The correct FAQ ranked first on 80/80 in-scope questions. Only 5/80 received a direct answer. Another 39 received suggestions and 36 went to fallback. All five direct answers were correct, and all 39 suggestion lists included the expected FAQ in the top three. All eight out-of-scope questions went to fallback.
 
-The evaluator measures retrieval and routing. It does not call a language model, open a ticket or measure customer resolution. It displays 0% for an empty denominator, where the rate cannot be estimated. Exit code 1 means top-1 accuracy missed its target or fallback fell below 75% on a nonempty out-of-scope set. Invalid input returns 2.
+The evaluator measures retrieval and routing. It does not call a language model, open a ticket or measure customer resolution. An empty denominator displays as N/A. In the single-dataset command above, exit code 1 means top-1 accuracy missed its target or fallback fell below 75% on a nonempty out-of-scope set. Invalid input returns 2.
 
 ## Project Structure
 

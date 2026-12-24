@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ · Release evaluation / 四語客服版本驗收</title>
+<style>
+:root{--ink:#112d36;--muted:#53686e;--accent:#006c61;--rule:#d7e2df;--paper:#f4f7f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0b3039;color:white}main,.wrap{width:min(1160px,94%);margin:auto}header .wrap,.bar,.filters,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header .wrap,.bar{justify-content:space-between}header .wrap{padding:16px 0}header b{letter-spacing:.07em;font-size:14px}header span{color:#9bded3}h1,h2,p{margin:0}h1{font-size:clamp(24px,3.2vw,38px);letter-spacing:-.04em;line-height:1.22;margin:10px 0}h2{font-size:19px;letter-spacing:-.02em}
+.hero{padding:25px 0 20px}.sub,small{color:var(--muted)}.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent)}button,select{font:inherit;border:1px solid #becfca;border-radius:7px;background:white;color:var(--ink);padding:6px 10px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db9717}#lang{color:#dcfffa;background:transparent;border-color:#54838a}section{background:white;border:1px solid var(--rule);border-radius:12px;margin-bottom:16px;overflow:hidden}
+.bar{padding:14px 18px}.scroll{overflow:auto}.buttons{display:flex;gap:5px}button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}th,td{padding:10px 13px;border-block-start:1px solid var(--rule)}th{font-size:12px;color:#3f595d;background:#f5f8f7;text-align:inherit}th:first-child,td:first-child,td:last-child,th:last-child{text-align:left}tbody tr.active{background:#e7f6f1}.open{padding:2px 7px;font:600 14px/1.5 ui-monospace,monospace}.tag{display:inline-block;border-radius:5px;background:#e8f5f1;color:#066050;padding:3px 8px;font-size:12px;font-weight:700}.tag.warn{background:#fff0e4;color:#964910}.tag.hold{background:#ffe6e7;color:#9c242d}
+.meter{display:inline-block;width:78px;margin-left:8px;background:#d5e7e2;height:7px;vertical-align:middle;border-radius:4px;overflow:hidden}.meter i{background:#078679;display:block;height:100%}
+.explain{font-size:13px;color:var(--muted);padding:11px 18px;border-top:1px solid var(--rule)}
+#list{max-height:440px;overflow:auto;border-top:1px solid var(--rule)}details{border-bottom:1px solid var(--rule)}
+summary{padding:11px 18px;cursor:pointer}summary:hover{background:#f5faf8}.line{display:inline-grid;grid-template-columns:165px 1fr auto;gap:12px;width:calc(100% - 24px);vertical-align:middle}
+code{font:13px/1.6 ui-monospace,Consolas,monospace;color:#32555b;overflow-wrap:anywhere}strong{font-size:14px;color:var(--accent)}
+.info{background:#f3f7f6;padding:14px 22px;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:15px;font-size:14px}.info b{display:block}
+.filters{gap:6px;font-size:14px}footer{padding:4px 0 32px;justify-content:space-between;color:var(--muted);font-size:13px}
+@media(max-width:740px){.line{display:inline-flex;align-items:flex-start;flex-direction:column;gap:5px}.info{grid-template-columns:1fr}.bar,summary,.explain{padding:12px}.hero{padding:16px 0}select{max-width:100%}header b{font-size:12px}header span{display:none}td,th{padding:8px}.meter{display:none}.filters{width:100%}.scroll{border-right:3px solid #7dcbbc}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>FAQ / RELEASE EVALUATION　<span>OFFLINE · 4 LOCALES</span></b><button id="lang">繁體中文</button></div></header>
+<main>
+<div class="hero"><div class="bar" style="padding:0"><div class="kicker" id="version"></div><div id="decision"></div></div>
+<h1 id="headline"></h1><p class="sub" id="scope"></p></div>
+<section>
+<div class="bar"><h2 id="overview"></h2><div class="filters"><label id="langLabel" for="locale"></label><select id="locale"><option value="ALL">All</option><option>zh-TW</option><option>en</option><option>ko</option><option>vi</option></select></div></div>
+<div class="scroll"><table><thead id="heads"></thead><tbody id="metrics"></tbody></table></div>
+<div class="explain" id="hint"></div>
+</section>
+<section>
+<div class="bar"><h2 id="inspect"></h2><div class="filters"><select aria-label="Dataset / 題組" id="suite"><option value="challenge">Challenge</option><option value="dev">Dev</option></select>
+<select aria-label="Threshold / 門檻" id="threshold"><option>0.62</option><option>0.75</option><option>0.50</option></select>
+<select aria-label="Filter / 篩選" id="filter"><option value="all">All</option><option value="changed">Changed</option><option value="miss">Miss</option><option value="held">Held</option><option value="bad">Errors</option></select></div></div>
+<div class="explain" id="meta"></div><div id="list"></div></section>
+<section><div class="bar"><h2 id="controls"></h2></div><div id="examples"></div></section>
+<footer id="foot"></footer>
+</main>
+<script type="application/json" id="payload">@@RESULTS@@</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('payload').textContent);
+let zh = false;
+const t = (en, tw) => zh ? tw : en;
+const names = key => key === 'dev' ? t('Development','開發題') : t('Challenge','補充題');
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if(text != null) node.textContent = text;
+  if(cls) node.className = cls;
+  return node;
+};
+const count = x => x.denominator ? x.numerator+'/'+x.denominator : t('N/A','無法估計');
+const fmt = x => x.toFixed(2);
+const route = key => zh ? ({Answer:'直答',Suggest:'建議',Fallback:'後備'})[key] : key;
+const why = {
+  ANSWER_THRESHOLDS_MET:['Both thresholds met','信心與差距均達標'],
+  LOW_SCORE_AND_MARGIN:['Below answer threshold and margin','直答門檻與差距均不足'],
+  NARROW_MARGIN:['Insufficient margin','前兩名差距不足'],
+  BELOW_ANSWER_THRESHOLD:['Below direct-answer threshold','低於直答門檻'],
+  BELOW_SUGGEST_THRESHOLD:['Below suggestion threshold','低於建議門檻'],
+  NO_MATCH:['No retrieval hit','找不到候選文章']
+};
+const badge = code => {
+  const color = code==='HOLD' ? 'hold' : ['REVIEW','REGRESSION'].includes(code) ? 'warn' : '';
+  const label = zh ? ({HOLD:'暫緩',REGRESSION:'可能退步',REVIEW:'人工複核',UNCHANGED:'無變化',NO_REGRESSION:'未見退步'})[code] : code.replaceAll('_',' ');
+  return el('span',label,'tag '+color);
+};
+function table(){
+  const head = el('tr');
+  const labels = zh ? ['題組','門檻','首位命中','直答覆蓋','直答精準','錯答／直答','範圍外直答','範圍外後備','變動','整組判定'] :
+    ['Set','Threshold','Top-1','Coverage','Precision','Wrong / direct','OOS direct','OOS fallback','Changed','Set verdict'];
+  for (const key of labels) head.append(el('th',key));
+  $('heads').replaceChildren(head);
+  $('metrics').replaceChildren();
+  for(const suite of ['dev','challenge']){
+    for(const run of data.experiments.filter(e=>e.suite===suite)){
+      const row = el('tr');
+      const v = run.breakdown.find(m=>m.locale===$('locale').value);
+      if(run.suite===$('suite').value && run.threshold===Number($('threshold').value)) row.className='active';
+      const jump = el('button',fmt(run.threshold),'open');
+      jump.setAttribute('aria-label', names(suite)+' '+fmt(run.threshold));
+      jump.onclick=()=>{
+        $('suite').value=suite;
+        $('threshold').value=fmt(run.threshold);
+        $('filter').value=run.details.some(x=>x.changed && inLocale(x))?'changed':'all';
+        inspect();
+        $('list').closest('section').scrollIntoView({block:'start'});
+      };
+      const cell=el('td');cell.append(jump);
+      row.append(el('td',names(suite)),cell,el('td',count(v.top1)));
+      const ratio=el('td',count(v.coverage)),meter=el('span',null,'meter'),fill=el('i');
+      fill.style.width=100*v.coverage.rate+'%';
+      meter.append(fill);ratio.append(meter);row.append(ratio);
+      for(const key of ['precision','wrongAnswers','outsideAnswers','outsideFallback'])row.append(el('td',count(v[key])));
+      row.append(el('td',run.details.filter(x=>x.changed && inLocale(x)).length));
+      const status=el('td');status.append(badge(run.assessment.verdict));row.append(status);
+      $('metrics').append(row);
+    }
+  }
+}
+const inLocale = item => $('locale').value==='ALL'||item.current.locale===$('locale').value;
+function inspect(){
+  table();
+  const r=data.experiments.find(e=>e.suite===$('suite').value && e.threshold===Number($('threshold').value));
+  const test=$('filter').value;
+  const filtered=r.details.filter(x=>{
+    const q=x.current;
+    if(!inLocale(x))return false;
+    if(test==='changed')return x.changed;
+    if(test==='miss')return q.expected!==null && q.expected!==q.top;
+    if(test==='held')return q.expected!==null && q.top===q.expected && q.decision!=='Answer';
+    if(test==='bad')return q.decision==='Answer' && q.top!==q.expected;
+    return true;
+  });
+  const m=r.breakdown.find(m=>m.locale===$('locale').value);
+  $('meta').textContent=t('Shown ','顯示 ')+filtered.length+'　·　'+t('In-scope suggestions ','範圍內建議 ')+count(m.suggestions)+'　·　'+
+    t('Fallback ','後備 ')+count(m.fallback)+'　·　'+t('Set flags ','整組標記 ')+(r.assessment.reasons.join(', ')||'—');
+  const list=$('list');list.replaceChildren();
+  if(!filtered.length)list.append(el('p',t('No matching cases.','沒有符合條件的題目。'),'explain'));
+  for(const x of filtered){
+    const q=x.current,b=x.reference,details=el('details'),summary=el('summary'),line=el('span',null,'line');
+    const label=route(b.decision)+' → '+route(q.decision);
+    line.append(el('code',q.id+' · '+q.locale),el('span',x.question),el('strong',label));
+    summary.append(line);
+    const info=el('div',null,'info');
+    for(const [key,value,more] of [
+      [t('Expected','標準答案'),q.expected||t('Out of scope','範圍外'),t('Top hit: ','首位 ')+(q.top||'—')],
+      [t('Frozen reference','固定基準'),b.top||'—',route(b.decision)+' · '+b.confidence.toFixed(5)+' / '+b.margin.toFixed(5)],
+      [t('Current score / margin','本次信心／差距'),q.confidence.toFixed(5)+' / '+q.margin.toFixed(5),t(...why[x.reason])]
+    ]){ const part=el('div');part.append(el('b',key),el('code',value),el('div',more));info.append(part); }
+    details.append(summary,info);list.append(details);
+  }
+  list.scrollTop=0;
+}
+function render(){
+  document.documentElement.lang=zh?'zh-Hant':'en';
+  $('lang').textContent=t('繁體中文','English');
+  $('version').textContent=t('FROZEN REFERENCE','固定基準')+'  '+data.referenceCommit.slice(0,7)+'    /    '+t('CANDIDATE','候選門檻')+' '+fmt(data.candidate);
+  $('decision').replaceChildren(badge(data.verdict));
+  const c=data.experiments.find(x=>x.threshold===data.candidate && x.suite==='challenge').breakdown[0];
+  $('headline').textContent=t('Challenge: '+count(c.top1)+' ranked first. '+count(c.coverage)+' answered directly.',
+    '補充題首位命中 '+count(c.top1)+'，直接回答 '+count(c.coverage)+'。');
+  $('scope').textContent=t('Two synthetic sets · Four languages · Retrieval and routing only. No model calls or live-user claims.',
+    '兩組合成題、四種語言。只驗證檢索與分流，未呼叫模型，無法推算線上解決率。');
+  $('overview').textContent=t('Compare thresholds','直答門檻比較');
+  $('langLabel').textContent=t('Locale','語系');
+  $('locale').options[0].text=t('All locales','全部語系');
+  $('hint').textContent=t('Choose a threshold to inspect cases. Counts follow the locale filter. Verdicts cover the full set. OOS = out of scope. N/A = no direct answers.',
+    '點選門檻查看變動。數字依語系篩選，判定仍看完整題組。零直答時無法估計精準率與錯答率。');
+  $('inspect').textContent=t('Case explorer','逐題追查');
+  for(const o of $('suite').options)o.text=names(o.value);
+  const filters=zh?['全部題目','首位或決策改變','首位錯誤','命中卻未直答','錯誤直答']:['All cases','Top or route changed','Top-1 miss','Matched, no direct answer','Incorrect direct answer'];
+  Array.from($('filter').options).forEach((o,i)=>o.text=filters[i]);
+  inspect();
+  $('controls').textContent=t('Fault injections · excluded from metrics','刻意注入的反例 · 不計入題組成績');
+  $('examples').replaceChildren();
+  for(const x of data.controls){
+    const line=el('div',null,'explain');
+    const name=x.fault==='IN_SCOPE_ALL_FALLBACK'?t('All fallback','全部後備'):t('Out-of-scope answer','範圍外直答');
+    line.append(el('b',name+'　'),badge(x.injected),el('span',t(' → Restore → ',' → 還原 → ')),badge(x.restored));
+    $('examples').append(line);
+  }
+  $('foot').textContent=t('Pinned settings','固定設定')+' · K '+data.k+' · '+t('Suggestion ','建議 ')+data.suggestThreshold+' · '+t('Minimum margin ','最低差距 ')+data.minMargin+' · '+t('Engine SHA-256 ','引擎 SHA-256 ')+data.engineSha256.slice(0,12);
+}
+$('lang').onclick=()=>{zh=!zh;render()};
+for(const id of ['locale','suite','threshold','filter'])$(id).onchange=inspect;
+$('threshold').value=fmt(data.candidate);
+render();
+</script></body></html>
